@@ -14,4 +14,10 @@ Each folder covers one topic, numbered in the order I learned it.
 
 ## Compiling
 
+Each folder contains a standalone program. To compile and run one:
+
+```
+cd 02_arrays-2d
 gcc main.c -o main
+./main
+```
