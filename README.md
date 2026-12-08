@@ -7,10 +7,11 @@ Each folder covers one topic, numbered in the order I learned it.
 ## Topics
 
 - **01_calculator**: simple calculator
-- **02_arrays-2d**: two-dimensional arrays, rows and columns
+- **02_arrays-2d**: two-dimensional arrays, rows and columns; dot product of two vectors
 - **03_break-continue**: controlling loops with break and continue
 - **04_switch**: case distinctions with switch
 - **05_struct**: custom data types with struct
+- **06_pointer**: first steps with pointers, doing calculations through pointers
 
 ## Compiling
 
