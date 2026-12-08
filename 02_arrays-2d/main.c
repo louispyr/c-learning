@@ -23,5 +23,17 @@ int main(void) {
         zeile++;                                        // nächste Zeile
     }                                                   // ← zurück zur äußeren Bedingung
 
+
+    double a[3] = { 1.0, 2.0, 3.0 };                    //Skalarprodukt berechnen
+    double b[3] = { 4.0, 5.0, 6.0 };
+    double sp = 0.0;
+    int i;
+
+    for (int i = 0; i < 3; ++i) {
+        sp += a[i] * b[i];
+    }
+    printf("%.2f", sp);
+
+
     return 0;
 }
