@@ -1,0 +1,17 @@
+# C Learning
+
+My self-study C exercises alongside my studies
+(Applied Computer Science and AI, Ernst-Abbe-Hochschule Jena).
+Each folder covers one topic, numbered in the order I learned it.
+
+## Topics
+
+- **01_calculator**: simple calculator
+- **02_arrays-2d**: two-dimensional arrays, rows and columns
+- **03_break-continue**: controlling loops with break and continue
+- **04_switch**: case distinctions with switch
+- **05_struct**: custom data types with struct
+
+## Compiling
+
+gcc main.c -o main

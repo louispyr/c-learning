@@ -1,0 +1,7 @@
+*.exe
+*.o
+*.obj
+.idea/
+cmake-build-*/
+Thumbs.db
+desktop.ini
