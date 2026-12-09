@@ -12,6 +12,8 @@ Each folder covers one topic, numbered in the order I learned it.
 - **04_switch**: case distinctions with switch
 - **05_struct**: custom data types with struct
 - **06_pointer**: first steps with pointers, doing calculations through pointers
+- **07_function-pointer**: passing pointers to functions
+- **09_mini-game**: small text-based RPG combining structs, switch, loops and functions
 
 ## Compiling
 
