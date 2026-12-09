@@ -13,6 +13,7 @@ Each folder covers one topic, numbered in the order I learned it.
 - **05_struct**: custom data types with struct
 - **06_pointer**: first steps with pointers, doing calculations through pointers
 - **07_function-pointer**: passing pointers to functions
+- - `08_rekursion` – Recursion *(work in progress)*
 - **09_mini-game**: small text-based RPG combining structs, switch, loops and functions
 
 ## Compiling
@@ -20,7 +21,7 @@ Each folder covers one topic, numbered in the order I learned it.
 Each folder contains a standalone program. To compile and run one:
 
 ```
-cd 02_arrays-2d
+cd 01_calculator
 gcc main.c -o main
 ./main
 ```

@@ -25,9 +25,8 @@ int main(void) {
             case 2: player0.hearts -= 1; break;
             case 3: printf("hearts: %d points: %d\n", player0.hearts, player0.points); break;
             case 4: printf("thank you for playing!\n"); return 0;
-                default: printf("invalid selection!");
+            default: printf("invalid selection!");
         }
-
         } while (player0.hearts > 0);
 
         printf("\nYou died");

@@ -3,7 +3,7 @@
 int main(void) {
     double number_1;
     double number_2;
-    double result;
+    double result = 0;
     int method;
 
     do {

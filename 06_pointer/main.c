@@ -1,18 +1,16 @@
 #include <stdio.h>
 
-int main() {
+void reloadAll(int *weapons, int size) {
+    for (int i = 0; i < size; ++i) {
+        weapons[i] = 30;
+    }
+}
 
-    int alter = 25;
-    int *zeiger = &alter;
-
-    printf("Wert von alter: %d\n", alter);
-    printf("Speicheradresse von alter: %p\n", &alter);
-
-    printf("Wert des Zeigers (die Adresse): %p\n", zeiger);
-    printf("Wert, auf den der Zeiger zeigt: %d\n", *zeiger);
-
-    *zeiger = 30;
-    printf("Neuer Wert von alter: %d\n", alter);
-
+int main(void) {
+    int weapons[3] = {30, 0, 10};
+    reloadAll(weapons, 3);          // Array-Name = Adresse, kein &
+    printf("Schrotflinte: %d\n", weapons[2]);
+    printf("Pistole: %d\n", weapons[1]);
+    printf("Sturmgewehr: %d\n", weapons[0]);
     return 0;
 }
