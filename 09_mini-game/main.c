@@ -1,10 +1,12 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 enum kits {
     WARRIOR,
     ARCHER,
-    MAGICIAN
+    MAGICIAN,
+    GOBLIN
 };
 
 struct charakter {
@@ -14,16 +16,17 @@ struct charakter {
     enum kits role;
 };
 
-void showStatus(struct charakter p) {
+static void showStatus(struct charakter p) {
     printf("===========================================================");
-    printf("\nHere's your player profile: %s", p.name);
+    printf("\nHere's your player profile:");
     printf("\nPlayer's Name: %s", p.name);
 
     char kitName[10];
     switch (p.role) {
-        case WARRIOR: strcpy(kitName, "Warrior"); break;
+        case WARRIOR: strcpy(kitName, "Warrior");  break;
         case ARCHER: strcpy(kitName, "Archer"); break;
         case MAGICIAN: strcpy(kitName, "Magician"); break;
+        case GOBLIN: strcpy(kitName, "Goblin"); break;
         default: printf("\n\nError: Unexpected kit value (%d) in switch-case 2.\n", p.role); break;
     }
 
@@ -33,6 +36,11 @@ void showStatus(struct charakter p) {
     printf("\n===========================================================\n");
 }
 
+static void attack(const struct charakter *attacker, struct charakter *target) {
+    if (attacker->hearts > 0) {
+        target->hearts -= attacker ->attackDamage;
+    }
+}
 int main() {
     int wam;
 
@@ -40,6 +48,7 @@ int main() {
     player.hearts = 0;
     player.attackDamage = 0;
     player.role = 0;
+
 
     printf("=========================Mini-Game=========================\n");
     printf("Enter your first name:\n");
@@ -54,7 +63,7 @@ int main() {
     do {
         scanf("%d", &wam);
         if (wam < 1 || wam > 3) {
-            printf("Inavlid input. Please try again:\n");
+            printf("Invalid input. Please try again:\n");
         }
     } while (wam < 1 || wam > 3);
 
@@ -65,9 +74,53 @@ int main() {
         default: printf("\nError: Unexpected kit value (%d) in switch-case 1.\n", wam); break;
     }
 
-    showStatus(player);
+    int numberOfGoblins = 0;
+    printf("Good choice, %s! How many goblins do you want to fight?", player.name);
+    scanf("%d", &numberOfGoblins);
 
-    //in work...
+    struct charakter *goblins = malloc(numberOfGoblins * sizeof(struct charakter));
+    goblins[0].hearts = 12;
+    goblins[0].attackDamage = 2;
+    goblins[0].role = GOBLIN;
+    strcpy(goblins[0].name, "Goblin");
+    printf("Watch out, there's a goblin, and he's going to fight you!");
+    do {
+        int attackMenu = 0;
 
+        printf("\n1-Attack");
+        printf("\n2-Defend");
+        printf("\n3-View Player Profile");
+        printf("\n4-Exit Game\n");
+        scanf("%d", &attackMenu);
+
+        switch (attackMenu) {
+            case 1:
+                attack(&player, &goblins[0]);
+                attack(&goblins[0], &player);
+                printf("(%s Hearts = %d | Goblin Hearts = %d)", player.name, player.hearts, goblins[0].hearts);
+                break;
+            case 2:
+                player.hearts -= goblins[0].attackDamage / 2;
+                printf("(%s Hearts = %d | Goblin Hearts = %d)", player.name, player.hearts, goblins[0].hearts);
+                break;
+            case 3:
+                showStatus(player); break;
+            case 4:
+                free(goblins);
+                return 0;
+            default: printf("Invalid input. Please try again:\n");
+        }
+    } while (goblins[0].hearts > 0 && player.hearts > 0);
+
+    if (goblins[0].hearts <= 0) {
+        printf("\n\nCongratulations %s! You defeated the goblin!", player.name);
+    }
+    else {
+        printf("\n\nYou lost %s. The goblin defeated you. \nMaybe you'll have better luck next time.", player.name);
+    }
+    printf("\n===========================================================\n");
+
+    free(goblins);
     return 0;
 }
+
