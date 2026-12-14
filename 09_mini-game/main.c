@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -23,7 +24,7 @@ static void showStatus(struct charakter p) {
 
     char kitName[10];
     switch (p.role) {
-        case WARRIOR: strcpy(kitName, "Warrior");  break;
+        case WARRIOR: strcpy(kitName, "Warrior"); break;
         case ARCHER: strcpy(kitName, "Archer"); break;
         case MAGICIAN: strcpy(kitName, "Magician"); break;
         case GOBLIN: strcpy(kitName, "Goblin"); break;
@@ -41,6 +42,13 @@ static void attack(const struct charakter *attacker, struct charakter *target) {
         target->hearts -= attacker ->attackDamage;
     }
 }
+
+static int nextRound() {
+    static int round = 0;
+    round++;
+    return round;
+}
+
 int main() {
     int wam;
 
@@ -75,18 +83,24 @@ int main() {
     }
 
     int numberOfGoblins = 0;
-    printf("Good choice, %s! How many goblins do you want to fight?", player.name);
+    printf("Good choice, %s! How many goblins do you want to fight?\n", player.name);
     scanf("%d", &numberOfGoblins);
 
     struct charakter *goblins = malloc(numberOfGoblins * sizeof(struct charakter));
-    goblins[0].hearts = 12;
-    goblins[0].attackDamage = 2;
-    goblins[0].role = GOBLIN;
-    strcpy(goblins[0].name, "Goblin");
+    for (int i = 0; i < numberOfGoblins; i++) {
+        goblins[i].hearts = 12;
+        goblins[i].attackDamage = 2;
+        goblins[i].role = GOBLIN;
+        strcpy(goblins[i].name, "Goblin");
+    }
+
+    int current = 0;
+
     printf("Watch out, there's a goblin, and he's going to fight you!");
     do {
         int attackMenu = 0;
 
+        printf("\nRound %d", nextRound());
         printf("\n1-Attack");
         printf("\n2-Defend");
         printf("\n3-View Player Profile");
@@ -95,13 +109,23 @@ int main() {
 
         switch (attackMenu) {
             case 1:
-                attack(&player, &goblins[0]);
-                attack(&goblins[0], &player);
-                printf("(%s Hearts = %d | Goblin Hearts = %d)", player.name, player.hearts, goblins[0].hearts);
+                attack(&player, &goblins[current]);
+                attack(&goblins[current], &player);
+
+                if (goblins[current].hearts < 1) {
+                    current++;
+                    if (current < numberOfGoblins) {
+                        printf("\nWatch out! Another goblin!\n");
+                        printf("(%s Hearts = %d | Goblin Hearts = %d)", player.name, player.hearts, goblins[current].hearts);
+                    }
+                }
+                else {
+                    printf("(%s Hearts = %d | Goblin Hearts = %d)", player.name, player.hearts, goblins[current].hearts);
+                }
                 break;
             case 2:
-                player.hearts -= goblins[0].attackDamage / 2;
-                printf("(%s Hearts = %d | Goblin Hearts = %d)", player.name, player.hearts, goblins[0].hearts);
+                player.hearts -= goblins[current].attackDamage / 2;
+                printf("(%s Hearts = %d | Goblin Hearts = %d)", player.name, player.hearts, goblins[current].hearts);
                 break;
             case 3:
                 showStatus(player); break;
@@ -110,11 +134,15 @@ int main() {
                 return 0;
             default: printf("Invalid input. Please try again:\n");
         }
-    } while (goblins[0].hearts > 0 && player.hearts > 0);
+    } while (current < numberOfGoblins && player.hearts > 0);
 
-    if (goblins[0].hearts <= 0) {
+    if (goblins[0].hearts <= 0 && numberOfGoblins == 1) {
         printf("\n\nCongratulations %s! You defeated the goblin!", player.name);
     }
+    else if (current == numberOfGoblins && numberOfGoblins > 1) {
+        printf("\n\nCongratulations %s! You defeated %d goblins!", player.name, numberOfGoblins);
+    }
+
     else {
         printf("\n\nYou lost %s. The goblin defeated you. \nMaybe you'll have better luck next time.", player.name);
     }
