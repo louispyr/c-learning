@@ -13,7 +13,7 @@ Each folder covers one topic, numbered in the order I learned it.
 - **05_struct**: custom data types with struct
 - **06_pointer**: first steps with pointers, doing calculations through pointers
 - **07_function-pointer**: passing pointers to functions
-- - `08_rekursion` – Recursion *(work in progress)*
+- **08_recursion** getting started with recursion, calculations using faculty
 - **09_mini-game**: small text-based RPG combining structs, switch, loops and functions
 
 ## Compiling
